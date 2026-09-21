@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tllocs/loupe",
+	"title": "Catalog Search for WooCommerce",
+	"category": "woocommerce",
+	"description": "Product search. Vertical / horizontal: Settings → Catalog Search for WooCommerce.",
+	"icon": "search",
+	"textdomain": "tlloancy-catalog-search-for-woocommerce",
+	"supports": {
+		"html": false,
+		"align": false
+	},
+	"editorScript": "file:./edit.js",
+	"render": "file:./render.php"
+}

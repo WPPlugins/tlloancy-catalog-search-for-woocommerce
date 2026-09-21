@@ -1,0 +1,139 @@
+# Copyright (C) 2026 tlloancy
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: tlloancy Catalog Search for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-catalog-search-for-woocommerce\n"
+"Last-Translator: tlloancy\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-19T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-09-19 00:00+0000\n"
+"X-Generator: manual\n"
+"X-Domain: tlloancy-catalog-search-for-woocommerce\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Lightweight WooCommerce product search. Inverted index, discreet overlay, search-term stats."
+msgstr "Recherche produit ultra légère. Index inversé, overlay discret, stats des mots tapés."
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Catalog Search for WooCommerce needs WooCommerce. Activate WooCommerce to index products."
+msgstr "Catalog Search for WooCommerce a besoin de WooCommerce. Activez WooCommerce pour indexer les produits."
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "When search-term statistics are enabled, Catalog Search for WooCommerce stores normalized queries and counters in the WordPress database. A random UUID cookie (tllocs_vid, 30 days, HttpOnly) is set only to deduplicate counts. No IP address and no WordPress account are stored with a query."
+msgstr "Lorsque les statistiques de recherche sont activées, Catalog Search for WooCommerce enregistre les requêtes normalisées et des compteurs dans la base WordPress. Un cookie UUID aléatoire (tllocs_vid, 30 jours, HttpOnly) sert uniquement à dédoublonner. Aucune IP ni aucun compte WordPress n’est associé à une recherche."
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Search products…"
+msgstr "Rechercher un produit…"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "No products."
+msgstr "Aucun produit."
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Close search"
+msgstr "Fermer la recherche"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Search"
+msgstr "Rechercher"
+
+#: includes/class-settings.php
+msgid "Layout"
+msgstr "Disposition"
+
+#: includes/class-settings.php
+msgid "Opening"
+msgstr "Ouverture"
+
+#: includes/class-settings.php
+msgid "Backdrop color"
+msgstr "Couleur du voile"
+
+#: includes/class-settings.php
+msgid "Statistics"
+msgstr "Statistiques"
+
+#: includes/class-settings.php
+msgid "Record search terms (no IP, no account)"
+msgstr "Enregistrer les mots recherchés (pas d’IP, pas de compte)"
+
+#: includes/class-settings.php
+msgid "Catalog Search for WooCommerce"
+msgstr "Catalog Search for WooCommerce"
+
+#: includes/class-settings.php
+msgid "8-character hex (#RRGGBBAA) — the last two digits set opacity. Default: #2a241ca6."
+msgstr "Hexa 8 caractères (#RRGGBBAA) — les 2 derniers chiffres règlent l’opacité. Défaut : #2a241ca6."
+
+#: includes/class-settings.php
+msgid "Overlay — dimmed backdrop, light text, centered field (default)"
+msgstr "Voile — fond atténué, texte clair, champ centré (défaut)"
+
+#: includes/class-settings.php
+msgid "Popover — under the magnifier, no backdrop"
+msgstr "Popover — sous la loupe, sans voile"
+
+#: includes/class-settings.php
+msgid "Vertical — magnifier sits below the content (title, filters…)"
+msgstr "Vertical — la loupe passe sous le contenu (titre, filtres…)"
+
+#: includes/class-settings.php
+msgid "Horizontal — magnifier aligns on the same row as its neighbors"
+msgstr "Horizontal — la loupe s’aligne sur la même ligne que les voisins"
+
+#: includes/class-settings.php
+msgid "tlloancy Catalog Search for WooCommerce"
+msgstr "tlloancy Catalog Search for WooCommerce"
+
+#: includes/class-settings.php
+msgid "Turn on statistics to record search terms."
+msgstr "Activez les statistiques pour enregistrer les mots recherchés."
+
+#: includes/class-settings.php
+msgid "Most searched"
+msgstr "Les plus tapés"
+
+#: includes/class-settings.php
+msgid "Searched with no results"
+msgstr "Tapés sans résultat"
+
+#: includes/class-settings.php
+msgid "No searches recorded yet."
+msgstr "Encore aucune recherche comptée."
+
+#: includes/class-settings.php
+msgid "Term"
+msgstr "Mot"
+
+#: includes/class-settings.php
+msgid "Searches"
+msgstr "Recherches"
+
+#: includes/class-settings.php
+msgid "No results"
+msgstr "Sans résultat"
+
+#: includes/class-settings.php
+msgid "Clicks"
+msgstr "Clics"
+
+#: blocks/search/edit.js
+msgid "Catalog Search for WooCommerce. Layout: Settings → Catalog Search for WooCommerce (vertical / horizontal)."
+msgstr "Catalog Search for WooCommerce. Disposition : Réglages → Catalog Search for WooCommerce (vertical / horizontal)."
+
+#: blocks/search/block.json
+msgctxt "block title"
+msgid "Catalog Search for WooCommerce"
+msgstr "Catalog Search for WooCommerce"
+
+#: blocks/search/block.json
+msgctxt "block description"
+msgid "Product search. Vertical / horizontal: Settings → Catalog Search for WooCommerce."
+msgstr "Recherche produit. Vertical / horizontal : Réglages → Catalog Search for WooCommerce."

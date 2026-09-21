@@ -1,0 +1,18 @@
+{
+	"translation-revision-date": "2026-09-19 00:00+0000",
+	"generator": "manual",
+	"source": "blocks/search/edit.js",
+	"domain": "tlloancy-catalog-search-for-woocommerce",
+	"locale_data": {
+		"tlloancy-catalog-search-for-woocommerce": {
+			"": {
+				"domain": "tlloancy-catalog-search-for-woocommerce",
+				"lang": "fr_FR",
+				"plural-forms": "nplurals=2; plural=(n > 1);"
+			},
+			"Catalog Search for WooCommerce. Layout: Settings \u2192 Catalog Search for WooCommerce (vertical / horizontal).": [
+				"Catalog Search for WooCommerce. Disposition : R\u00e9glages \u2192 Catalog Search for WooCommerce (vertical / horizontal)."
+			]
+		}
+	}
+}
