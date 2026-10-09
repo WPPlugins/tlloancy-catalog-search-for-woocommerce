@@ -23,6 +23,7 @@ Le shortcode `[tllocs_search]` affiche la même loupe hors thème blocs.
 - Ouvrir avec la loupe.
 - Fermer avec la **croix** du panneau, Échap, un clic sur le fond, ou un second clic sur la loupe.
 - Taper au moins deux caractères. Les résultats viennent du titre, du SKU (y compris les variations) et des catégories.
+- Chaque résultat est une ligne : photo, nom, prix. En promotion, l’ancien prix est barré. Un produit variable affiche sa fourchette. Sans photo, un carré vide garde les lignes alignées.
 - Les produits masqués ou « catalogue seulement » n’apparaissent pas. Les ruptures de stock suivent le réglage WooCommerce « masquer les produits en rupture ».
 
 ## Confidentialité

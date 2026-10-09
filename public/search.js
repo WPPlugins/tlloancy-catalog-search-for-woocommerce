@@ -163,7 +163,7 @@
 				return;
 			}
 			var r = btn.getBoundingClientRect();
-			var w = Math.min(352, window.innerWidth - 32);
+			var w = Math.min(440, window.innerWidth - 32);
 			var left = r.right - w;
 			if (left < 16) {
 				left = 16;
@@ -257,8 +257,48 @@
 				}
 				var li = document.createElement("li");
 				var a = document.createElement("a");
+				a.className = "tllocs-search-hit";
 				a.href = href;
-				a.textContent = item.t || "";
+
+				var thumb = document.createElement("span");
+				thumb.className = "tllocs-search-hit__img";
+				var src = safeUrl(item.i);
+				if (src) {
+					var image = document.createElement("img");
+					image.src = src;
+					image.alt = "";
+					image.width = 56;
+					image.height = 56;
+					image.decoding = "async";
+					image.addEventListener("error", function () {
+						image.remove();
+					});
+					thumb.appendChild(image);
+				}
+
+				var body = document.createElement("span");
+				body.className = "tllocs-search-hit__body";
+				var title = document.createElement("span");
+				title.className = "tllocs-search-hit__title";
+				title.textContent = item.t || "";
+				body.appendChild(title);
+
+				if (item.p) {
+					var price = document.createElement("span");
+					price.className = "tllocs-search-hit__price";
+					if (item.r) {
+						var was = document.createElement("s");
+						was.textContent = item.r;
+						price.appendChild(was);
+					}
+					var now = document.createElement("span");
+					now.textContent = item.p;
+					price.appendChild(now);
+					body.appendChild(price);
+				}
+
+				a.appendChild(thumb);
+				a.appendChild(body);
 				a.addEventListener("click", function () {
 					commit("click", lastQ);
 				});

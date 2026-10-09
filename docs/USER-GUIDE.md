@@ -23,6 +23,7 @@ The `[tllocs_search]` shortcode prints the same magnifier if you are not using a
 - Open with the magnifier.
 - Close with the **×** in the panel, Escape, a click on the backdrop, or a second click on the magnifier.
 - Type at least two characters. Results come from the product title, SKU (including variations), and category names.
+- Each result is a row: product photo, name, and price. On sale, the regular price is struck through. A variable product shows its price range. Without a photo, an empty square keeps the rows aligned.
 - Hidden and catalog-only products are not listed. Out-of-stock products follow the WooCommerce “hide out of stock” setting.
 
 ## Privacy

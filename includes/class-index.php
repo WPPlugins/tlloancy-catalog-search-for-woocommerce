@@ -238,7 +238,7 @@ final class Tllocs_Index {
 	}
 
 	/**
-	 * @return list<array{t:string,u:string}>
+	 * @return list<array{t:string,u:string,i?:string,p?:string,r?:string}>
 	 */
 	public static function search( string $q, int $limit = 8 ): array {
 		global $wpdb;
@@ -298,6 +298,7 @@ final class Tllocs_Index {
 				continue;
 			}
 			$scored[] = array(
+				'id'    => (int) $row['doc_id'],
 				't'     => (string) $row['title'],
 				'u'     => $url,
 				'score' => self::score( (string) $row['title'], $tokens ),
@@ -313,10 +314,122 @@ final class Tllocs_Index {
 
 		$out = array();
 		foreach ( array_slice( $scored, 0, $limit ) as $row ) {
-			$out[] = array( 't' => $row['t'], 'u' => $row['u'] );
+			$out[] = self::present( (int) $row['id'], (string) $row['t'], (string) $row['u'] );
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Title and URL come from the index. Image and price are read live for the few hits shown.
+	 *
+	 * @return array{t:string,u:string,i?:string,p?:string,r?:string}
+	 */
+	private static function present( int $id, string $title, string $url ): array {
+		$item = array(
+			't' => $title,
+			'u' => $url,
+		);
+
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			return $item;
+		}
+
+		$product = wc_get_product( $id );
+		if ( ! $product ) {
+			return $item;
+		}
+
+		$image_id = (int) $product->get_image_id();
+		if ( $image_id ) {
+			$src = wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' );
+			if ( ! is_string( $src ) || '' === $src ) {
+				$src = wp_get_attachment_image_url( $image_id, 'thumbnail' );
+			}
+			if ( is_string( $src ) && wp_http_validate_url( $src ) ) {
+				$item['i'] = $src;
+			}
+		}
+
+		foreach ( self::price_fields( $product ) as $key => $value ) {
+			$item[ $key ] = $value;
+		}
+
+		return $item;
+	}
+
+	/**
+	 * Plain prices for the result row. `r` is the regular price when the product is on sale.
+	 *
+	 * @param WC_Product $product Product already loaded for this hit.
+	 * @return array{p?:string,r?:string}
+	 */
+	private static function price_fields( $product ): array {
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_price' ) ) {
+			return array();
+		}
+
+		if ( $product->is_type( 'variable' ) ) {
+			$min = $product->get_variation_price( 'min', true );
+			$max = $product->get_variation_price( 'max', true );
+			if ( '' === (string) $min ) {
+				return array();
+			}
+			$label = self::money( $min );
+			if ( '' !== (string) $max && (string) $min !== (string) $max ) {
+				$high = self::money( $max );
+				if ( '' !== $high ) {
+					$label .= ' – ' . $high;
+				}
+			}
+			return '' === $label ? array() : array( 'p' => $label );
+		}
+
+		if ( $product->is_type( 'grouped' ) ) {
+			$label = self::plain_html( (string) $product->get_price_html() );
+			return '' === $label ? array() : array( 'p' => $label );
+		}
+
+		if ( '' === (string) $product->get_price() || ! function_exists( 'wc_get_price_to_display' ) ) {
+			return array();
+		}
+
+		$current = self::money( wc_get_price_to_display( $product ) );
+		if ( '' === $current ) {
+			return array();
+		}
+
+		$out = array( 'p' => $current );
+		if ( $product->is_on_sale() && '' !== (string) $product->get_regular_price() ) {
+			$regular = wc_get_price_to_display(
+				$product,
+				array( 'price' => $product->get_regular_price() )
+			);
+			$was = self::money( $regular );
+			if ( '' !== $was && $was !== $current ) {
+				$out['r'] = $was;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param float|int|string $amount Amount already adjusted for display tax.
+	 */
+	private static function money( $amount ): string {
+		if ( ! function_exists( 'wc_price' ) || '' === (string) $amount ) {
+			return '';
+		}
+		return self::plain_html( (string) wc_price( $amount ) );
+	}
+
+	private static function plain_html( string $html ): string {
+		$html = (string) preg_replace( '/<span class="screen-reader-text">.*?<\/span>/is', '', $html );
+		$text = wp_strip_all_tags( $html );
+		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$text = str_replace( "\xc2\xa0", ' ', $text );
+		return (string) preg_replace( '/\s+/u', ' ', trim( $text ) );
 	}
 
 	/**

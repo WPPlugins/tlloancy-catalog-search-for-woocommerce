@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,8 +21,9 @@ The overlay is a real veil: the shop stays visible under a semi-transparent back
 
 **Search UI**
 
-* Overlay (default): dimmed backdrop, light text, centered field, close button
+* Overlay (default): dimmed backdrop, centered field, close button
 * Popover: panel under the magnifier, no backdrop
+* Each result shows a thumbnail, the product name, and the price. A sale shows the regular price struck through. A variable product shows the price range.
 * Horizontal or vertical placement (Settings, not shortcode attributes)
 
 **What it does not do**
@@ -67,16 +68,27 @@ The index lives in two dedicated database tables. Saving a product updates that 
 
 Use the Catalog Search for WooCommerce block. Layout (vertical / horizontal) is a setting, so the same block works on a row of filters or below the title. You can also use the `[tllocs_search]` shortcode.
 
+= What does a result look like? =
+
+A row with the product photo, the name, and the price. On sale, the regular price is struck through. A variable product shows its price range. Products with no photo keep an empty square so the rows stay aligned.
+
 == Privacy ==
 
 Optional search-term stats (off by default) store normalized queries and counters in a dedicated table. The visitor cookie is a random UUID for deduplication only.
 
 == Changelog ==
 
+= 1.1.0 =
+* Live results show a thumbnail, the product name, and the price.
+* A sale shows the regular price struck through. A variable product shows the price range.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Search results show a thumbnail and the price.
 
 = 1.0.0 =
 Initial release.
