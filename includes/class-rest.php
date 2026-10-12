@@ -52,11 +52,14 @@ final class Tllocs_Rest {
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 
+	/**
+	 * Response: { items: [...], total: n, q: "corrected query" | null }.
+	 */
 	public static function handle( WP_REST_Request $req ): WP_REST_Response {
 		$q = (string) $req->get_param( 'q' );
 		if ( strlen( $q ) > 80 ) {
 			$q = substr( $q, 0, 80 );
 		}
-		return new WP_REST_Response( Tllocs_Index::search( $q ), 200 );
+		return new WP_REST_Response( Tllocs_Index::search( $q, Tllocs_Settings::limit() ), 200 );
 	}
 }

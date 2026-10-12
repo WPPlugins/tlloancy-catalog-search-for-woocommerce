@@ -15,6 +15,12 @@ function tllocs_uninstall_site(): void {
 	delete_option( 'tllocs_overlay_color' );
 	delete_option( 'tllocs_stats' );
 	delete_option( 'tllocs_db' );
+	delete_option( 'tllocs_limit' );
+	delete_option( 'tllocs_fields' );
+	delete_option( 'tllocs_fuzzy' );
+	delete_option( 'tllocs_recent' );
+	delete_option( 'tllocs_core_search' );
+	delete_option( 'tllocs_indexed_at' );
 
 	$timestamp = wp_next_scheduled( 'tllocs_rebuild_event' );
 	if ( $timestamp ) {

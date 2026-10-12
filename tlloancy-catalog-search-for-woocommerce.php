@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: tlloancy Catalog Search for WooCommerce
- * Description: Lightweight WooCommerce product search. Inverted index, discreet overlay, search-term stats.
- * Version: 1.1.0
+ * Description: Lightweight WooCommerce product search. Inverted index, ranked results, typo correction, discreet overlay, search-term stats.
+ * Version: 1.2.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -17,7 +17,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TLLOCS_VER', '1.1.0' );
+define( 'TLLOCS_VER', '1.2.0' );
+define( 'TLLOCS_DB', '3' );
 define( 'TLLOCS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TLLOCS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -25,6 +26,7 @@ require_once TLLOCS_DIR . 'includes/class-index.php';
 require_once TLLOCS_DIR . 'includes/class-rest.php';
 require_once TLLOCS_DIR . 'includes/class-stats.php';
 require_once TLLOCS_DIR . 'includes/class-settings.php';
+require_once TLLOCS_DIR . 'includes/class-query.php';
 
 /**
  * WooCommerce is loaded and usable.
@@ -39,7 +41,7 @@ function tllocs_woo_ready(): bool {
 function tllocs_activate_site(): void {
 	Tllocs_Stats::install();
 	Tllocs_Index::install();
-	update_option( 'tllocs_db', '2', false );
+	update_option( 'tllocs_db', TLLOCS_DB, false );
 	Tllocs_Index::queue_rebuild();
 }
 
@@ -89,13 +91,14 @@ add_action(
 add_action(
 	'plugins_loaded',
 	static function () {
-		if ( '2' !== (string) get_option( 'tllocs_db' ) ) {
+		if ( TLLOCS_DB !== (string) get_option( 'tllocs_db' ) ) {
 			tllocs_activate_site();
 		}
 	}
 );
 
 Tllocs_Settings::boot();
+Tllocs_Query::boot();
 
 add_action(
 	'admin_notices',
@@ -137,36 +140,54 @@ add_action(
 
 add_action( 'rest_api_init', array( 'Tllocs_Rest', 'register' ) );
 
-add_action(
-	'save_post_product',
-	static function ( $post_id ) {
-		if ( ! tllocs_woo_ready() ) {
-			return;
-		}
-		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
-			return;
-		}
-		Tllocs_Index::upsert( (int) $post_id );
-	},
-	20
-);
+/* ------------------------------------------------------------ freshness */
 
-add_action(
-	'save_post_product_variation',
-	static function ( $post_id ) {
-		if ( ! tllocs_woo_ready() ) {
-			return;
-		}
-		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
-			return;
-		}
-		$parent = (int) wp_get_post_parent_id( (int) $post_id );
-		if ( $parent ) {
-			Tllocs_Index::upsert( $parent );
-		}
-	},
-	20
-);
+/**
+ * Queue a product for reindex, skipping revisions and autosaves.
+ *
+ * @param int|mixed $post_id Product ID.
+ */
+function tllocs_touch_product( $post_id ): void {
+	$post_id = (int) $post_id;
+	if ( ! tllocs_woo_ready() || $post_id <= 0 ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	Tllocs_Index::touch( $post_id );
+}
+
+/**
+ * Queue the parent of a variation.
+ *
+ * @param int|mixed $variation_id Variation ID.
+ */
+function tllocs_touch_variation_parent( $variation_id ): void {
+	$variation_id = (int) $variation_id;
+	if ( ! tllocs_woo_ready() || $variation_id <= 0 ) {
+		return;
+	}
+	if ( wp_is_post_revision( $variation_id ) || wp_is_post_autosave( $variation_id ) ) {
+		return;
+	}
+	$parent = (int) wp_get_post_parent_id( $variation_id );
+	if ( $parent ) {
+		Tllocs_Index::touch( $parent );
+	}
+}
+
+// Admin editor, REST, WP-CLI, CSV import, stock changes from orders: all end up here.
+add_action( 'save_post_product', 'tllocs_touch_product', 20 );
+add_action( 'woocommerce_new_product', 'tllocs_touch_product', 20 );
+add_action( 'woocommerce_update_product', 'tllocs_touch_product', 20 );
+add_action( 'woocommerce_product_set_stock_status', 'tllocs_touch_product', 20 );
+add_action( 'woocommerce_product_set_visibility', 'tllocs_touch_product', 20 );
+
+add_action( 'save_post_product_variation', 'tllocs_touch_variation_parent', 20 );
+add_action( 'woocommerce_new_product_variation', 'tllocs_touch_variation_parent', 20 );
+add_action( 'woocommerce_update_product_variation', 'tllocs_touch_variation_parent', 20 );
+add_action( 'woocommerce_variation_set_stock_status', 'tllocs_touch_variation_parent', 20 );
 
 add_action(
 	'deleted_post',
@@ -181,7 +202,7 @@ add_action(
 		if ( 'product_variation' === $post->post_type ) {
 			$parent = (int) $post->post_parent;
 			if ( $parent ) {
-				Tllocs_Index::upsert( $parent );
+				Tllocs_Index::touch( $parent );
 			}
 		}
 	},
@@ -189,7 +210,25 @@ add_action(
 	2
 );
 
+/**
+ * A renamed or deleted category, tag, brand or attribute term changes many documents: full rebuild.
+ *
+ * @param int|mixed    $term_id  Term ID.
+ * @param int|mixed    $tt_id    Term taxonomy ID.
+ * @param string|mixed $taxonomy Taxonomy.
+ */
+function tllocs_term_changed( $term_id, $tt_id, $taxonomy ): void {
+	$taxonomy = (string) $taxonomy;
+	if ( in_array( $taxonomy, array( 'product_cat', 'product_tag', 'product_brand' ), true ) || str_starts_with( $taxonomy, 'pa_' ) ) {
+		Tllocs_Index::queue_rebuild( 60 );
+	}
+}
+add_action( 'edited_term', 'tllocs_term_changed', 10, 3 );
+add_action( 'delete_term', 'tllocs_term_changed', 10, 3 );
+
 add_action( Tllocs_Index::REBUILD_HOOK, array( 'Tllocs_Index', 'rebuild' ) );
+
+/* --------------------------------------------------------------- assets */
 
 add_action( 'wp_enqueue_scripts', 'tllocs_register_assets' );
 
@@ -230,29 +269,29 @@ function tllocs_register_assets(): void {
 		true
 	);
 
-	$shop = home_url( '/' );
-	if ( function_exists( 'wc_get_page_permalink' ) ) {
-		$permalink = wc_get_page_permalink( 'shop' );
-		if ( is_string( $permalink ) && '' !== $permalink ) {
-			$shop = $permalink;
-		}
-	}
-
 	wp_localize_script(
 		'tlloancy-catalog-search-for-woocommerce',
-		'cdLiteSearch',
+		'tllocsSearch',
 		array(
-			'rest'  => esc_url_raw( rest_url( 'tllocs/v1/q' ) ),
-			'stat'  => esc_url_raw( rest_url( 'tllocs/v1/stat' ) ),
-			'nonce' => wp_create_nonce( 'wp_rest' ),
-			'stats' => Tllocs_Stats::enabled(),
-			'mode'  => Tllocs_Settings::mode(),
-			'shop'  => esc_url_raw( $shop ),
-			'i18n'  => array(
+			'rest'    => esc_url_raw( rest_url( 'tllocs/v1/q' ) ),
+			'stat'    => esc_url_raw( rest_url( 'tllocs/v1/stat' ) ),
+			'nonce'   => wp_create_nonce( 'wp_rest' ),
+			'stats'   => Tllocs_Stats::enabled(),
+			'mode'    => Tllocs_Settings::mode(),
+			'recent'  => Tllocs_Settings::recent(),
+			'results' => esc_url_raw( home_url( '/' ) ),
+			'i18n'    => array(
 				'placeholder' => __( 'Search products…', 'tlloancy-catalog-search-for-woocommerce' ),
 				'empty'       => __( 'No products.', 'tlloancy-catalog-search-for-woocommerce' ),
 				'close'       => __( 'Close search', 'tlloancy-catalog-search-for-woocommerce' ),
 				'open'        => __( 'Search', 'tlloancy-catalog-search-for-woocommerce' ),
+				/* translators: %d: number of matching products. */
+				'all'         => __( 'See all %d results', 'tlloancy-catalog-search-for-woocommerce' ),
+				/* translators: %s: corrected search query. */
+				'showing'     => __( 'Results for “%s”', 'tlloancy-catalog-search-for-woocommerce' ),
+				'recent'      => __( 'Recent searches', 'tlloancy-catalog-search-for-woocommerce' ),
+				'clear'       => __( 'Clear', 'tlloancy-catalog-search-for-woocommerce' ),
+				'results'     => __( 'Products', 'tlloancy-catalog-search-for-woocommerce' ),
 			),
 		)
 	);

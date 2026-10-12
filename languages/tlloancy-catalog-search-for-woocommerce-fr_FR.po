@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: tlloancy Catalog Search for WooCommerce 1.1.0\n"
+"Project-Id-Version: tlloancy Catalog Search for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-catalog-search-for-woocommerce\n"
 "Last-Translator: tlloancy\n"
 "Language-Team: French\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: tlloancy-catalog-search-for-woocommerce.php
-msgid "Lightweight WooCommerce product search. Inverted index, discreet overlay, search-term stats."
-msgstr "Recherche produit ultra légère. Index inversé, overlay discret, stats des mots tapés."
+msgid "Lightweight WooCommerce product search. Inverted index, ranked results, typo correction, discreet overlay, search-term stats."
+msgstr "Recherche produit WooCommerce légère. Index inversé, résultats classés, correction des fautes, voile discret, stats des mots tapés."
 
 #: tlloancy-catalog-search-for-woocommerce.php
 msgid "Catalog Search for WooCommerce needs WooCommerce. Activate WooCommerce to index products."
@@ -137,3 +137,147 @@ msgstr "Catalog Search for WooCommerce"
 msgctxt "block description"
 msgid "Product search. Vertical / horizontal: Settings → Catalog Search for WooCommerce."
 msgstr "Recherche produit. Vertical / horizontal : Réglages → Catalog Search for WooCommerce."
+
+#: includes/class-settings.php
+msgid "Display"
+msgstr "Affichage"
+
+#: includes/class-settings.php
+msgid "How the magnifier sits in the page and how the panel opens."
+msgstr "Comment la loupe se place dans la page et comment le panneau s’ouvre."
+
+#: includes/class-settings.php
+msgid "Results shown"
+msgstr "Résultats affichés"
+
+#: includes/class-settings.php
+msgid "Suggestions listed in the panel (4 to 20). A link to the full results page follows when there are more."
+msgstr "Suggestions listées dans le panneau (4 à 20). Un lien vers la page de résultats complète suit quand il y en a plus."
+
+#: includes/class-settings.php
+msgid "Title, SKU (parent and variations) and categories are always indexed. Results rank an exact SKU first, then exact title words, then words that start the title, then the other fields. Ties go to best sellers."
+msgstr "Titre, SKU (parent et variations) et catégories sont toujours indexés. Les résultats classent d’abord un SKU exact, puis les mots exacts du titre, puis les mots qui commencent le titre, puis les autres champs. À égalité, les meilleures ventes passent devant."
+
+#: includes/class-settings.php
+msgid "Also search in"
+msgstr "Chercher aussi dans"
+
+#: includes/class-settings.php
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: includes/class-settings.php
+msgid "Brands"
+msgstr "Marques"
+
+#: includes/class-settings.php
+msgid "Attributes (color, size, material…)"
+msgstr "Attributs (couleur, taille, matière…)"
+
+#: includes/class-settings.php
+msgid "Short description (first 60 words)"
+msgstr "Description courte (60 premiers mots)"
+
+#: includes/class-settings.php
+msgid "Saving a change here reindexes the catalog in the background. Fewer fields keep the index smaller and the matches tighter."
+msgstr "Enregistrer un changement ici réindexe le catalogue en arrière-plan. Moins de champs, c’est un index plus petit et des correspondances plus serrées."
+
+#: includes/class-settings.php
+msgid "Typos"
+msgstr "Fautes de frappe"
+
+#: includes/class-settings.php
+msgid "When nothing matches, try the closest indexed word (one letter off, two from seven letters)"
+msgstr "Quand rien ne correspond, essayer le mot indexé le plus proche (une lettre d’écart, deux à partir de sept lettres)"
+
+#: includes/class-settings.php
+msgid "The panel then says which spelling the results are for."
+msgstr "Le panneau indique alors pour quelle orthographe sont les résultats."
+
+#: includes/class-settings.php
+msgid "Recent searches"
+msgstr "Recherches récentes"
+
+#: includes/class-settings.php
+msgid "Show the visitor their last five searches when the field is empty"
+msgstr "Montrer au visiteur ses cinq dernières recherches quand le champ est vide"
+
+#: includes/class-settings.php
+msgid "Kept in the browser only (localStorage). Nothing is sent to the server."
+msgstr "Conservées dans le navigateur uniquement (localStorage). Rien n’est envoyé au serveur."
+
+#: includes/class-settings.php
+msgid "Results page"
+msgstr "Page de résultats"
+
+#: includes/class-settings.php
+msgid "Serve the WooCommerce product search results page from this index"
+msgstr "Servir la page de résultats de recherche produits WooCommerce depuis cet index"
+
+#: includes/class-settings.php
+msgid "Enter in the panel goes to the results page. With this on, that page lists the same products in the same order as the live suggestions, and typo correction applies there too. A sort chosen by the visitor (price, date…) is kept."
+msgstr "Entrée dans le panneau mène à la page de résultats. Si coché, cette page liste les mêmes produits dans le même ordre que les suggestions, et la correction des fautes s’y applique aussi. Un tri choisi par le visiteur (prix, date…) est conservé."
+
+#: includes/class-settings.php
+msgid "Search terms"
+msgstr "Mots recherchés"
+
+#: includes/class-settings.php
+msgid "Only a commit is counted: Enter, a click on a result, or a query that stays without results. The same term from the same visitor counts once per 30 seconds."
+msgstr "Seul un commit est compté : Entrée, un clic sur un résultat, ou une recherche restée sans résultat. Le même mot du même visiteur compte une fois par 30 secondes."
+
+#: includes/class-settings.php
+msgid "You are not allowed to do that."
+msgstr "Vous n’avez pas le droit de faire ça."
+
+#: includes/class-settings.php
+msgid "Reindex queued. It runs in the background within a minute."
+msgstr "Réindexation programmée. Elle tourne en arrière-plan d’ici une minute."
+
+#: includes/class-settings.php
+msgid "Index"
+msgstr "Index"
+
+#: includes/class-settings.php
+msgid "Not yet"
+msgstr "Pas encore"
+
+#: includes/class-settings.php
+msgid "Products indexed"
+msgstr "Produits indexés"
+
+#: includes/class-settings.php
+msgid "Index entries"
+msgstr "Entrées d’index"
+
+#: includes/class-settings.php
+msgid "Last full rebuild"
+msgstr "Dernière reconstruction complète"
+
+#: includes/class-settings.php
+msgid "Rebuild index"
+msgstr "Reconstruire l’index"
+
+#: includes/class-settings.php
+msgid "Products are reindexed automatically when they are saved, when their stock status changes, and when a category, tag or brand is renamed. Use this after a bulk import or if a product seems missing."
+msgstr "Les produits sont réindexés automatiquement à l’enregistrement, au changement de statut de stock, et quand une catégorie, une étiquette ou une marque est renommée. À utiliser après un import massif ou si un produit semble manquer."
+
+#: includes/class-settings.php
+msgid "Products to add, or words worth adding as a tag or in the short description."
+msgstr "Des produits à ajouter, ou des mots à mettre en étiquette ou dans la description courte."
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "See all %d results"
+msgstr "Voir les %d résultats"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Results for “%s”"
+msgstr "Résultats pour « %s »"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Clear"
+msgstr "Effacer"
+
+#: tlloancy-catalog-search-for-woocommerce.php
+msgid "Products"
+msgstr "Produits"
