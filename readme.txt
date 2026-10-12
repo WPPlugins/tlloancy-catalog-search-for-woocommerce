@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,12 @@ Optional search-term stats (off by default) store normalized queries and counter
 
 == Changelog ==
 
+= 1.2.1 =
+* Block: text and background color, margin and padding are available in the editor sidebar. The magnifier follows the chosen text color; a background turns it into a round badge.
+* Block: inside a Row block, the magnifier sits inline whatever the Layout setting says, so it no longer pushes its neighbors (result count, sorting, another search field) off the screen.
+* Editor: the block preview shows the magnifier instead of a text line.
+* Docs: “Placing the block” section in both guides.
+
 = 1.2.0 =
 * Ranking moved into SQL: exact SKU, exact title word, title start, title prefix, then categories, brands, tags, attributes, description. Ties go to best sellers. The former 500-candidate cap is gone.
 * Typo correction: when nothing matches, the closest indexed word is used and the panel says which spelling the results are for. Setting to turn it off.
@@ -138,6 +144,9 @@ Optional search-term stats (off by default) store normalized queries and counter
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Block color and spacing controls; the magnifier stays inline inside a Row block.
 
 = 1.2.0 =
 Ranked results, typo correction, optional fields, Enter goes to the results page, keyboard navigation, recent searches. The index is rebuilt once after the update.

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: tlloancy Catalog Search for WooCommerce 1.2.0\n"
+"Project-Id-Version: tlloancy Catalog Search for WooCommerce 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-catalog-search-for-woocommerce\n"
 "Last-Translator: tlloancy\n"
 "Language-Team: French\n"

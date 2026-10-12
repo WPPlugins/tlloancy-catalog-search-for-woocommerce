@@ -11,6 +11,12 @@ Lightweight live search for WooCommerce products: a compact index in two databas
 
 The `[tllocs_search]` shortcode prints the same magnifier if you are not using a block theme.
 
+### Placing the block
+
+- The magnifier is drawn in the text color it inherits. On a dark theme, pick a text color on the block itself: select the block → Styles → Color → Text. A background color turns the icon into a round badge.
+- Inside a **Row** block (next to the result count, a sort menu, another search field…), the block sits inline whatever the Layout setting says, so it never pushes its neighbors off the screen.
+- Margin and padding are available on the block.
+
 ## Settings
 
 ### Display

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: tlloancy Catalog Search for WooCommerce
  * Description: Lightweight WooCommerce product search. Inverted index, ranked results, typo correction, discreet overlay, search-term stats.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TLLOCS_VER', '1.2.0' );
+define( 'TLLOCS_VER', '1.2.1' );
 define( 'TLLOCS_DB', '3' );
 define( 'TLLOCS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TLLOCS_URL', plugin_dir_url( __FILE__ ) );
@@ -316,21 +316,37 @@ function tllocs_enqueue_assets(): void {
 }
 
 /**
- * Magnifier markup. Layout: Settings → Catalog Search for WooCommerce.
+ * Root classes of the magnifier: layout comes from Settings.
+ */
+function tllocs_root_class(): string {
+	return 'tllocs-search tllocs-search--' . Tllocs_Settings::layout();
+}
+
+/**
+ * Shortcode output. The block goes through tllocs_markup_html() with its wrapper attributes.
  *
  * @return string
  */
 function tllocs_markup() {
+	return tllocs_markup_html( 'class="' . esc_attr( tllocs_root_class() ) . '"' );
+}
+
+/**
+ * Magnifier markup.
+ *
+ * @param string $wrapper_attr Escaped HTML attributes for the root element (class, style…).
+ * @return string
+ */
+function tllocs_markup_html( string $wrapper_attr ): string {
 	tllocs_enqueue_assets();
 
 	static $instance = 0;
 	++$instance;
 	$panel_id = 'tllocs-search-panel-' . $instance;
-	$class    = 'tllocs-search tllocs-search--' . Tllocs_Settings::layout();
 
 	ob_start();
 	?>
-	<div class="<?php echo esc_attr( $class ); ?>">
+	<div <?php echo $wrapper_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by get_block_wrapper_attributes() or esc_attr(). ?>>
 		<button type="button" class="tllocs-search__btn" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
 			<span class="screen-reader-text"><?php echo esc_html__( 'Search', 'tlloancy-catalog-search-for-woocommerce' ); ?></span>
 			<svg class="tllocs-search__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -9,7 +9,16 @@
 	"textdomain": "tlloancy-catalog-search-for-woocommerce",
 	"supports": {
 		"html": false,
-		"align": false
+		"align": false,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
 	},
 	"editorScript": "file:./edit.js",
 	"render": "file:./render.php"

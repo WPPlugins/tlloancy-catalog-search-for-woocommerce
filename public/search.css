@@ -31,6 +31,24 @@
 	align-self: center;
 }
 
+/* Dropped in a Row block: sit inline whatever the layout setting says. */
+.is-layout-flex:not(.is-vertical) > .tllocs-search--vertical {
+	display: inline-flex;
+	width: auto;
+	flex: 0 0 auto;
+	justify-content: flex-start;
+	align-self: center;
+}
+
+/* Text and background colors chosen on the block in the editor. */
+.tllocs-search.has-background {
+	border-radius: 999px;
+}
+
+.tllocs-search.has-background:not([style*="padding"]) {
+	padding: 0.15rem;
+}
+
 .tllocs-search-filters {
 	display: flex;
 	flex-wrap: wrap;

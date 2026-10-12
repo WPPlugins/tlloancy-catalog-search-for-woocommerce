@@ -11,6 +11,12 @@ Recherche produit live et légère pour WooCommerce : un index compact dans deux
 
 Le shortcode `[tllocs_search]` affiche la même loupe hors thème blocs.
 
+### Placer le bloc
+
+- La loupe est dessinée dans la couleur de texte qu’elle hérite. Sur un thème sombre, choisissez une couleur de texte sur le bloc lui-même : sélectionner le bloc → Styles → Couleur → Texte. Une couleur de fond transforme l’icône en pastille ronde.
+- Dans un bloc **Rangée** (à côté du nombre de résultats, du tri, d’un autre champ de recherche…), le bloc se place en ligne quel que soit le réglage Disposition, donc il ne pousse jamais ses voisins hors de l’écran.
+- Marge et remplissage sont disponibles sur le bloc.
+
 ## Réglages
 
 ### Affichage
