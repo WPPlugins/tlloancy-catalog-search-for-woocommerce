@@ -2,10 +2,10 @@
 Contributors: tlloancy
 Tags: woocommerce, search, product search, live search, shop
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,13 @@ Yes. Each product is indexed with its language and the panel only lists products
 Optional search-term stats (off by default) store normalized queries and counters in a dedicated table. The visitor cookie is a random UUID for deduplication only. Recent searches stay in the browser.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fix: rebuilding the index no longer empties it first. Search keeps working during a rebuild, and a rebuild cut short by a timeout leaves a usable index instead of a partial one.
+* Fix: search-term statistics no longer stop working on cached pages (the nonce they used expired and WordPress refused the request). The counter is public and rate limited, as before.
+* Security: a query searches at most 6 words (each word is a sub-query on the token table), so a long query cannot be used to load the database. Filter `tllocs_max_query_tokens`.
+* Security: the statistics table keeps at most 5,000 distinct terms; a script can no longer fill it with random words. Filter `tllocs_stats_max_rows`.
+* Tweak: live results carry `Cache-Control: private, max-age=30`, so typing and backspacing do not repeat identical requests.
 
 = 1.2.1 =
 * Block: text and background color, margin and padding are available in the editor sidebar. The magnifier follows the chosen text color; a background turns it into a round badge.

@@ -40,8 +40,8 @@ final class Tllocs_Rest {
 	}
 
 	public static function can_stat( WP_REST_Request $req ): bool {
-		$nonce = $req->get_header( 'X-WP-Nonce' );
-		return (bool) wp_verify_nonce( is_string( $nonce ) ? $nonce : '', 'wp_rest' );
+		// Public counter, rate limited in Tllocs_Stats::record(). Nothing is recorded when statistics are off.
+		return Tllocs_Stats::enabled();
 	}
 
 	public static function stat( WP_REST_Request $req ): WP_REST_Response {
@@ -60,6 +60,9 @@ final class Tllocs_Rest {
 		if ( strlen( $q ) > 80 ) {
 			$q = substr( $q, 0, 80 );
 		}
-		return new WP_REST_Response( Tllocs_Index::search( $q, Tllocs_Settings::limit() ), 200 );
+		$response = new WP_REST_Response( Tllocs_Index::search( $q, Tllocs_Settings::limit() ), 200 );
+		// Browser-side only (typing, backspacing): a shared cache could mix languages or currencies.
+		$response->header( 'Cache-Control', 'private, max-age=30' );
+		return $response;
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: tlloancy Catalog Search for WooCommerce
  * Description: Lightweight WooCommerce product search. Inverted index, ranked results, typo correction, discreet overlay, search-term stats.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -17,7 +17,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TLLOCS_VER', '1.2.1' );
+define( 'TLLOCS_VERSION', '1.2.2' );
+define( 'TLLOCS_VER', TLLOCS_VERSION );
 define( 'TLLOCS_DB', '3' );
 define( 'TLLOCS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TLLOCS_URL', plugin_dir_url( __FILE__ ) );
@@ -275,7 +276,6 @@ function tllocs_register_assets(): void {
 		array(
 			'rest'    => esc_url_raw( rest_url( 'tllocs/v1/q' ) ),
 			'stat'    => esc_url_raw( rest_url( 'tllocs/v1/stat' ) ),
-			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'stats'   => Tllocs_Stats::enabled(),
 			'mode'    => Tllocs_Settings::mode(),
 			'recent'  => Tllocs_Settings::recent(),

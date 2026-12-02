@@ -456,10 +456,8 @@
 			} catch (err) {
 				// Session storage unavailable: still send once.
 			}
+			// No nonce: a public counter gains nothing from one, and a stale nonce (page cache) makes WordPress refuse the request.
 			var headers = { "Content-Type": "application/json" };
-			if (cfg.nonce) {
-				headers["X-WP-Nonce"] = cfg.nonce;
-			}
 			try {
 				fetch(cfg.stat, {
 					method: "POST",

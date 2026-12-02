@@ -186,18 +186,16 @@ final class Tllocs_Index {
 	}
 
 	/**
-	 * Full rebuild in paged batches. Search is empty until the first batch lands.
+	 * Full rebuild in paged batches. The previous index keeps answering until each batch replaces its products.
 	 */
 	public static function rebuild(): void {
 		global $wpdb;
 		$docs_tbl = self::docs_table();
 		$tok_tbl  = self::tokens_table();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.SchemaChange
-		$wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $docs_tbl ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.SchemaChange
-		$wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $tok_tbl ) );
-
+		// The old index keeps answering while the new one is built: each batch replaces its own products,
+		// and what is no longer searchable is dropped at the end. A run cut short leaves a usable index.
+		$seen = array();
 		$page = 1;
 		do {
 			$query = array(
@@ -229,12 +227,42 @@ final class Tllocs_Index {
 			if ( ! $ids ) {
 				break;
 			}
+			self::purge_docs( $ids );
 			self::index_batch( $ids, self::docs_table_sql(), self::tokens_table_sql() );
+			foreach ( $ids as $seen_id ) {
+				$seen[ (int) $seen_id ] = true;
+			}
 			++$page;
 		} while ( count( $ids ) === self::BATCH_SIZE );
 
+		// Products that are gone, hidden or unpublished since the last build.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$existing = $wpdb->get_col( 'SELECT doc_id FROM ' . self::docs_table_sql() );
+		$stale    = array_diff( array_map( 'intval', (array) $existing ), array_keys( $seen ) );
+		foreach ( array_chunk( $stale, 500 ) as $chunk ) {
+			self::purge_docs( $chunk );
+		}
+
 		update_option( self::INDEXED_AT, time(), false );
 		self::bump_cache();
+	}
+
+	/**
+	 * Delete the documents and tokens of some products (IDs are cast to integers).
+	 *
+	 * @param array<int|string> $ids Product IDs.
+	 */
+	private static function purge_docs( array $ids ): void {
+		global $wpdb;
+		$ids = array_filter( array_map( 'intval', $ids ) );
+		if ( ! $ids ) {
+			return;
+		}
+		$in = implode( ',', $ids );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$wpdb->query( 'DELETE FROM ' . self::docs_table_sql() . ' WHERE doc_id IN (' . $in . ')' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$wpdb->query( 'DELETE FROM ' . self::tokens_table_sql() . ' WHERE doc_id IN (' . $in . ')' );
 	}
 
 	/**
@@ -939,7 +967,13 @@ final class Tllocs_Index {
 				}
 			)
 		);
-		return $kept ? $kept : $tokens;
+		/**
+		 * Filter how many words of a query are searched (each one is a sub-query). Default 6.
+		 *
+		 * @param int $max Maximum number of words.
+		 */
+		$max = max( 1, (int) apply_filters( 'tllocs_max_query_tokens', 6 ) );
+		return array_slice( $kept ? $kept : $tokens, 0, $max );
 	}
 
 	/**

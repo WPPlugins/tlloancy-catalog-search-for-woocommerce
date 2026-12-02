@@ -35,7 +35,7 @@ Le shortcode `[tllocs_search]` affiche la même loupe hors thème blocs.
 
 ### Index
 
-Sous le formulaire : nombre de produits indexés, nombre d’entrées, date de la dernière reconstruction complète, et un bouton **Reconstruire l’index**. Les produits sont réindexés automatiquement à l’enregistrement (éditeur, REST, WP-CLI, import CSV), au changement de statut de stock ou de visibilité, au changement d’une variation, et quand une catégorie, étiquette, marque ou valeur d’attribut est renommée ou supprimée. Utilisez le bouton après un import massif ou si un produit semble manquer.
+Sous le formulaire : nombre de produits indexés, nombre d’entrées, date de la dernière reconstruction complète, et un bouton **Reconstruire l’index**. La reconstruction laisse l’index actuel répondre tant que le nouveau n’est pas prêt. Les produits sont réindexés automatiquement à l’enregistrement (éditeur, REST, WP-CLI, import CSV), au changement de statut de stock ou de visibilité, au changement d’une variation, et quand une catégorie, étiquette, marque ou valeur d’attribut est renommée ou supprimée. Utilisez le bouton après un import massif ou si un produit semble manquer.
 
 ### Statistiques
 
@@ -44,7 +44,7 @@ Désactivées par défaut. Une fois cochées, seul un commit est enregistré : E
 ## Utilisation
 
 - Ouvrir avec la loupe. Fermer avec la **croix**, Échap, un clic sur le fond, ou un second clic sur la loupe.
-- Taper au moins deux caractères. Chaque mot tapé doit correspondre. Les mots courts (le, la, de, the, and…) sont ignorés sauf s’il n’y a qu’eux.
+- Taper au moins deux caractères. Chaque mot tapé doit correspondre. Six mots au plus sont utilisés. Les mots courts (le, la, de, the, and…) sont ignorés sauf s’il n’y a qu’eux.
 - Les résultats sont classés : SKU exact d’abord, puis mot exact du titre, puis mot qui commence le titre, puis préfixes dans le titre, puis catégories, marques, étiquettes, attributs et description. À score égal, les meilleures ventes passent devant.
 - Chaque résultat est une ligne : photo, nom avec les lettres tapées en gras, SKU (quand c’est lui qui a matché) et catégorie, prix. En promotion, l’ancien prix est barré. Un produit variable affiche sa fourchette.
 - **↓ / ↑** parcourent les résultats, **Entrée** ouvre le produit surligné, **Début / Fin** sautent au premier ou au dernier.

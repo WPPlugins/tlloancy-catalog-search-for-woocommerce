@@ -94,6 +94,16 @@ final class Tllocs_Stats {
 			return;
 		}
 
+		// A new term is only stored while the table is below its cap: a script cannot fill it with random words.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$rows = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $tbl );
+		if ( $rows >= (int) apply_filters( 'tllocs_stats_max_rows', 5000 ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			if ( ! $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM ' . $tbl . ' WHERE q_norm = %s', $norm ) ) ) {
+				return;
+			}
+		}
+
 		if ( 'empty' === $kind ) {
 			$sql = 'INSERT INTO ' . $tbl . ' (q_norm, hits, empties, clicks, updated) VALUES (%s, 1, 1, 0, %s)
 				ON DUPLICATE KEY UPDATE hits = hits + 1, empties = empties + 1, updated = VALUES(updated)';

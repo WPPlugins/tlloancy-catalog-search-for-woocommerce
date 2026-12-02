@@ -35,7 +35,7 @@ The `[tllocs_search]` shortcode prints the same magnifier if you are not using a
 
 ### Index
 
-Below the form: number of products indexed, number of index entries, date of the last full rebuild, and a **Rebuild index** button. Products are reindexed automatically when they are saved (editor, REST, WP-CLI, CSV import), when their stock status or visibility changes, when a variation changes, and when a category, tag, brand or attribute term is renamed or deleted. Use the button after a bulk import or if a product seems missing.
+Below the form: number of products indexed, number of index entries, date of the last full rebuild, and a **Rebuild index** button. A rebuild keeps the current index answering until the new one is ready. Products are reindexed automatically when they are saved (editor, REST, WP-CLI, CSV import), when their stock status or visibility changes, when a variation changes, and when a category, tag, brand or attribute term is renamed or deleted. Use the button after a bulk import or if a product seems missing.
 
 ### Statistics
 
@@ -44,7 +44,7 @@ Off by default. When on, only a commit is stored: Enter, a click on a result, or
 ## Using the search
 
 - Open with the magnifier. Close with the **×**, Escape, a click on the backdrop, or a second click on the magnifier.
-- Type at least two characters. Every typed word must match. Short words (the, and, de, la…) are ignored unless they are all there is.
+- Type at least two characters. Every typed word must match. At most six words are used. Short words (the, and, de, la…) are ignored unless they are all there is.
 - Results are ranked: exact SKU first, then exact title word, then a word that starts the title, then prefixes in the title, then categories, brands, tags, attributes and description. Equal scores go to best sellers.
 - Each result is a row: photo, name with the typed letters in bold, SKU (when that is what matched) and category, price. On sale, the regular price is struck through. A variable product shows its price range.
 - **↓ / ↑** move through results, **Enter** opens the highlighted product, **Home / End** jump to the first or last one.
